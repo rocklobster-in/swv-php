@@ -13,7 +13,8 @@
       "RockLobsterInc\\Swv\\": "src/"
     },
     "files": [
-      "src/functions.php"
+      "src/functions.php",
+      "src/vocabulary.php"
     ]
   },
   "scripts": {
