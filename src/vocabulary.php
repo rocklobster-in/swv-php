@@ -112,7 +112,7 @@ final class Vocabulary {
 			$output .= $class::DESCRIPTION . "\n\n";
 		}
 
-		$output .= "## Meta schema\n\n";
+		$output .= "# Meta schema\n\n";
 
 		$output .= "```\n";
 
