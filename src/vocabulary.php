@@ -2,15 +2,17 @@
 
 namespace RockLobsterInc\Swv;
 
-const VERSION = "SWV Core 2026-09-20";
+final class Vocabulary {
+	const VERSION = "SWV Core 2026-09-20";
 
-/**
- * Returns JSON-formatted vocabulary.
- */
-function vocabulary_json(): string {
-	$contents = array(
-		'version' => \RockLobsterInc\Swv\VERSION,
-	);
+	const RULES = [
 
-	return json_encode( $contents, JSON_PRETTY_PRINT );
+	];
+
+	public static function toJson(): string {
+		return json_encode( [
+			'version' => self::VERSION,
+			'rules' => self::RULES,
+		], JSON_PRETTY_PRINT );
+	}
 }

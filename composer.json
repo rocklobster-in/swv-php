@@ -13,14 +13,13 @@
       "RockLobsterInc\\Swv\\": "src/"
     },
     "files": [
-      "src/functions.php",
-      "src/vocabulary.php"
+      "src/functions.php"
     ]
   },
   "scripts": {
     "lint": "parallel-lint src/ tests/",
     "test": "phpunit",
-    "build": "php build.php > vocabulary.json"
+    "build:vocabulary-json": "php tools/vocabulary-json.php > vocabulary.json"
   },
   "require": {
     "php": ">=8.3",
