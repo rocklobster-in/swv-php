@@ -6,36 +6,42 @@ final class Vocabulary {
 	const VERSION = "SWV Core 2026-09-20";
 
 	const RULES = [
-		'all' => \RockLobsterInc\Swv\Rules\AllRule::DESCRIPTION,
-		'any' => \RockLobsterInc\Swv\Rules\AnyRule::DESCRIPTION,
-		'date' => \RockLobsterInc\Swv\Rules\DateRule::DESCRIPTION,
-		'dayofweek' => \RockLobsterInc\Swv\Rules\DayofweekRule::DESCRIPTION,
-		'email' => \RockLobsterInc\Swv\Rules\EmailRule::DESCRIPTION,
-		'enum' => \RockLobsterInc\Swv\Rules\EnumRule::DESCRIPTION,
-		'file' => \RockLobsterInc\Swv\Rules\FileRule::DESCRIPTION,
-		'maxdate' => \RockLobsterInc\Swv\Rules\MaxDateRule::DESCRIPTION,
-		'maxfilesize' => \RockLobsterInc\Swv\Rules\MaxFilesizeRule::DESCRIPTION,
-		'maxitems' => \RockLobsterInc\Swv\Rules\MaxItemsRule::DESCRIPTION,
-		'maxlength' => \RockLobsterInc\Swv\Rules\MaxLengthRule::DESCRIPTION,
-		'maxnumber' => \RockLobsterInc\Swv\Rules\MaxNumberRule::DESCRIPTION,
-		'mindate' => \RockLobsterInc\Swv\Rules\MinDateRule::DESCRIPTION,
-		'minfilesize' => \RockLobsterInc\Swv\Rules\MinFilesizeRule::DESCRIPTION,
-		'minitems' => \RockLobsterInc\Swv\Rules\MinItemsRule::DESCRIPTION,
-		'minlength' => \RockLobsterInc\Swv\Rules\MinLengthRule::DESCRIPTION,
-		'minnumber' => \RockLobsterInc\Swv\Rules\MinNumberRule::DESCRIPTION,
-		'number' => \RockLobsterInc\Swv\Rules\NumberRule::DESCRIPTION,
-		'required' => \RockLobsterInc\Swv\Rules\RequiredRule::DESCRIPTION,
-		'requiredfile' => \RockLobsterInc\Swv\Rules\RequiredFileRule::DESCRIPTION,
-		'stepnumber' => \RockLobsterInc\Swv\Rules\StepNumberRule::DESCRIPTION,
-		'tel' => \RockLobsterInc\Swv\Rules\TelRule::DESCRIPTION,
-		'time' => \RockLobsterInc\Swv\Rules\TimeRule::DESCRIPTION,
-		'url' => \RockLobsterInc\Swv\Rules\UrlRule::DESCRIPTION,
+		'all' => '\RockLobsterInc\Swv\Rules\AllRule',
+		'any' => '\RockLobsterInc\Swv\Rules\AnyRule',
+		'date' => '\RockLobsterInc\Swv\Rules\DateRule',
+		'dayofweek' => '\RockLobsterInc\Swv\Rules\DayofweekRule',
+		'email' => '\RockLobsterInc\Swv\Rules\EmailRule',
+		'enum' => '\RockLobsterInc\Swv\Rules\EnumRule',
+		'file' => '\RockLobsterInc\Swv\Rules\FileRule',
+		'maxdate' => '\RockLobsterInc\Swv\Rules\MaxDateRule',
+		'maxfilesize' => '\RockLobsterInc\Swv\Rules\MaxFilesizeRule',
+		'maxitems' => '\RockLobsterInc\Swv\Rules\MaxItemsRule',
+		'maxlength' => '\RockLobsterInc\Swv\Rules\MaxLengthRule',
+		'maxnumber' => '\RockLobsterInc\Swv\Rules\MaxNumberRule',
+		'mindate' => '\RockLobsterInc\Swv\Rules\MinDateRule',
+		'minfilesize' => '\RockLobsterInc\Swv\Rules\MinFilesizeRule',
+		'minitems' => '\RockLobsterInc\Swv\Rules\MinItemsRule',
+		'minlength' => '\RockLobsterInc\Swv\Rules\MinLengthRule',
+		'minnumber' => '\RockLobsterInc\Swv\Rules\MinNumberRule',
+		'number' => '\RockLobsterInc\Swv\Rules\NumberRule',
+		'required' => '\RockLobsterInc\Swv\Rules\RequiredRule',
+		'requiredfile' => '\RockLobsterInc\Swv\Rules\RequiredFileRule',
+		'stepnumber' => '\RockLobsterInc\Swv\Rules\StepNumberRule',
+		'tel' => '\RockLobsterInc\Swv\Rules\TelRule',
+		'time' => '\RockLobsterInc\Swv\Rules\TimeRule',
+		'url' => '\RockLobsterInc\Swv\Rules\UrlRule',
 	];
 
 	public static function toJson(): string {
+		$rules = [];
+
+		foreach ( self::RULES as $rule => $class ) {
+			$rules[$rule] = $class::DESCRIPTION;
+		}
+
 		return json_encode( [
 			'version' => self::VERSION,
-			'rules' => self::RULES,
+			'rules' => $rules,
 		], JSON_PRETTY_PRINT );
 	}
 
@@ -46,9 +52,9 @@ final class Vocabulary {
 
 		$output .= "## Rules\n\n";
 
-		foreach ( self::RULES as $rule => $description ) {
+		foreach ( self::RULES as $rule => $class ) {
 			$output .= "### " . $rule . "\n\n";
-			$output .= $description . "\n\n";
+			$output .= $class::DESCRIPTION . "\n\n";
 		}
 
 		return trim( $output );
