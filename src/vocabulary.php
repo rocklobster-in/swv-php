@@ -38,4 +38,19 @@ final class Vocabulary {
 			'rules' => self::RULES,
 		], JSON_PRETTY_PRINT );
 	}
+
+	public static function toMarkdown(): string {
+		$output = "# Vocabulary\n\n";
+
+		$output .= "## Version\n\n" . self::VERSION . "\n\n";
+
+		$output .= "## Rules\n\n";
+
+		foreach ( self::RULES as $rule => $description ) {
+			$output .= "### " . $rule . "\n\n";
+			$output .= $description . "\n\n";
+		}
+
+		return trim( $output );
+	}
 }
