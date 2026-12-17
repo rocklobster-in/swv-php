@@ -101,3 +101,91 @@ A `time` rule verifies that the field specified by the `field` property is empty
 ### url
 
 A `url` rule verifies that the field specified by the `field` property is empty or contains a valid URL (only 'http' and 'https' protocols are acceptable).
+
+## Meta schema
+
+```
+{
+    "$schema": "https:\/\/json-schema.org\/draft\/2020-12\/schema",
+    "title": "SWV Core 2026-09-20",
+    "description": "SWV Core meta-schema",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string"
+        },
+        "locale": {
+            "type": "string"
+        },
+        "rules": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "rule": {
+                        "type": "string",
+                        "enum": [
+                            "all",
+                            "any",
+                            "date",
+                            "dayofweek",
+                            "email",
+                            "enum",
+                            "file",
+                            "maxdate",
+                            "maxfilesize",
+                            "maxitems",
+                            "maxlength",
+                            "maxnumber",
+                            "mindate",
+                            "minfilesize",
+                            "minitems",
+                            "minlength",
+                            "minnumber",
+                            "number",
+                            "required",
+                            "requiredfile",
+                            "stepnumber",
+                            "tel",
+                            "time",
+                            "url"
+                        ]
+                    },
+                    "field": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][-A-Za-z0-9_:]*$"
+                    },
+                    "error": {
+                        "type": "string"
+                    },
+                    "accept": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "base": {
+                        "type": [
+                            "number",
+                            "string"
+                        ]
+                    },
+                    "interval": {
+                        "type": "number",
+                        "minimum": 0
+                    },
+                    "threshold": {
+                        "type": [
+                            "number",
+                            "string"
+                        ]
+                    }
+                },
+                "required": [
+                    "rule"
+                ]
+            }
+        }
+    }
+}
+```
