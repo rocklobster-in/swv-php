@@ -3,7 +3,7 @@
     "format": "prettier . --write",
     "lint": "php composer.phar lint",
     "test": "php composer.phar test",
-    "build": "php build.php"
+    "build": "php composer.phar build"
   },
   "devDependencies": {
     "@prettier/plugin-php": "^0.25.0",

@@ -2,15 +2,6 @@
 
 require __DIR__ . "/src/vocabulary.php";
 
-$vocabulary = array(
-	'version' => \RockLobsterInc\Swv\VERSION,
-);
+use function RockLobsterInc\Swv\{vocabulary_json};
 
-$contents = json_encode( $vocabulary, JSON_PRETTY_PRINT ) . "\n";
-
-file_put_contents(
-	__DIR__ . '/vocabulary.json',
-	$contents
-);
-
-echo $contents;
+echo vocabulary_json() . "\n";

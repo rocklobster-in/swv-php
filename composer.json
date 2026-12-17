@@ -19,7 +19,8 @@
   },
   "scripts": {
     "lint": "parallel-lint src/ tests/",
-    "test": "phpunit"
+    "test": "phpunit",
+    "build": "php build.php > vocabulary.json"
   },
   "require": {
     "php": ">=8.3",
