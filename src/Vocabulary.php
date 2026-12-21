@@ -4,7 +4,9 @@ namespace RockLobsterInc\Swv;
 
 final class Vocabulary
 {
-    const VERSION = "SWV Core 2026-09-20";
+    const VERSION = "2026-09-20";
+
+    const IDENTIFIER = 'https://raw.githubusercontent.com/rocklobster-in/swv/refs/tags/' . self::VERSION . '/schema.json';
 
     const RULES = [
         "all" => "\RockLobsterInc\Swv\Rules\AllRule",
@@ -33,77 +35,6 @@ final class Vocabulary
         "url" => "\RockLobsterInc\Swv\Rules\UrlRule",
     ];
 
-    public static function getMetaSchema()
-    {
-        return [
-            '$schema' => "https://json-schema.org/draft/2020-12/schema",
-            "title" => self::VERSION,
-            "description" => "SWV Core meta-schema",
-            "type" => "object",
-            "properties" => [
-                "version" => [
-                    "type" => "string",
-                ],
-                "locale" => [
-                    "type" => "string",
-                ],
-                "rules" => [
-                    "type" => "array",
-                    "items" => [
-                        "type" => "object",
-                        "properties" => [
-                            "rule" => [
-                                "type" => "string",
-                                "enum" => array_keys(self::RULES),
-                            ],
-                            "field" => [
-                                "type" => "string",
-                                "pattern" => '^[A-Za-z][-A-Za-z0-9_:]*$',
-                            ],
-                            "error" => [
-                                "type" => "string",
-                            ],
-                            "accept" => [
-                                "type" => "array",
-                                "items" => [
-                                    "type" => "string",
-                                ],
-                            ],
-                            "base" => [
-                                "type" => ["number", "string"],
-                            ],
-                            "interval" => [
-                                "type" => "number",
-                                "minimum" => 0,
-                            ],
-                            "threshold" => [
-                                "type" => ["number", "string"],
-                            ],
-                        ],
-                        "required" => ["rule"],
-                    ],
-                ],
-            ],
-        ];
-    }
-
-    public static function toJson(): string
-    {
-        $rules = [];
-
-        foreach (self::RULES as $rule => $class) {
-            $rules[$rule] = $class::DESCRIPTION;
-        }
-
-        return json_encode(
-            [
-                "version" => self::VERSION,
-                "rules" => $rules,
-            ],
-            JSON_PRETTY_PRINT,
-        );
-    }
-
     public static function toMarkdown(): string
     {
         $output = "# Vocabulary\n\n";
@@ -116,14 +47,6 @@ final class Vocabulary
             $output .= "### " . $rule . "\n\n";
             $output .= $class::DESCRIPTION . "\n\n";
         }
-
-        $output .= "# Meta schema\n\n";
-
-        $output .= "```\n";
-
-        $output .= json_encode(self::getMetaSchema(), JSON_PRETTY_PRINT);
-
-        $output .= "\n```";
 
         return trim($output);
     }
