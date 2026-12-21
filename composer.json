@@ -19,8 +19,7 @@
   "scripts": {
     "lint": "parallel-lint src/ tests/",
     "test": "phpunit",
-    "build:vocabulary-json": "php tools/vocabulary-json.php > vocabulary.json",
-    "build:readme-md": "php tools/readme-md.php > src/Rules/README.md"
+    "build:readme": "php tools/readme.php > src/Rules/README.md"
   },
   "require": {
     "php": ">=8.3",
