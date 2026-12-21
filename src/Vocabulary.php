@@ -6,7 +6,10 @@ final class Vocabulary
 {
     const VERSION = "2026-09-20";
 
-    const IDENTIFIER = 'https://raw.githubusercontent.com/rocklobster-in/swv/refs/tags/' . self::VERSION . '/schema.json';
+    const IDENTIFIER =
+        "https://raw.githubusercontent.com/rocklobster-in/swv/refs/tags/" .
+        self::VERSION .
+        "/schema.json";
 
     const RULES = [
         "all" => "\RockLobsterInc\Swv\Rules\AllRule",
@@ -34,20 +37,4 @@ final class Vocabulary
         "time" => "\RockLobsterInc\Swv\Rules\TimeRule",
         "url" => "\RockLobsterInc\Swv\Rules\UrlRule",
     ];
-
-    public static function toMarkdown(): string
-    {
-        $output = "# Vocabulary\n\n";
-
-        $output .= "## Version\n\n" . self::VERSION . "\n\n";
-
-        $output .= "## Rules\n\n";
-
-        foreach (self::RULES as $rule => $class) {
-            $output .= "### " . $rule . "\n\n";
-            $output .= $class::DESCRIPTION . "\n\n";
-        }
-
-        return trim($output);
-    }
 }
