@@ -1,0 +1,7 @@
+/tests export-ignore
+/tools export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.prettierignore export-ignore
+.prettierrc export-ignore
+/phpunit.xml export-ignore
