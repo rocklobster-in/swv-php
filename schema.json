@@ -1,6 +1,6 @@
 {
-  "$id": "https:\/\/raw.githubusercontent.com\/rocklobster-in\/swv\/refs\/tags\/2026-09-20\/schema.json",
-  "$schema": "https:\/\/json-schema.org\/draft\/2020-12\/schema",
+  "$id": "https://raw.githubusercontent.com/rocklobster-in/swv/refs/tags/2026-09-20/schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "SWV Core 2026-09-20",
   "type": "object",
   "properties": {
