@@ -14,8 +14,8 @@ final class AllRule extends CompositeRule
     /**
      * Rule properties.
      */
-    public readonly string $field;
-    public readonly string $error;
+    public readonly ?string $field;
+    public readonly ?string $error;
 
     /**
      * Constructor.
@@ -24,8 +24,13 @@ final class AllRule extends CompositeRule
      */
     public function __construct(array $properties = [])
     {
-        $this->field = $properties["field"] ?? "";
-        $this->error = $properties["error"] ?? "";
+        if (isset($properties["field"])) {
+            $this->field = $properties["field"];
+        }
+
+        if (isset($properties["error"])) {
+            $this->error = $properties["error"];
+        }
     }
 
     /**
@@ -76,11 +81,19 @@ final class AllRule extends CompositeRule
             $rules[] = $rule->toArray();
         }
 
-        return [
+        $output = [
             "rule" => self::RULE_NAME,
-            "field" => $this->field,
-            "error" => $this->error,
             "rules" => $rules,
         ];
+
+        if (isset($this->field)) {
+            $output["field"] = $this->field;
+        }
+
+        if (isset($this->error)) {
+            $output["error"] = $this->error;
+        }
+
+        return $output;
     }
 }
