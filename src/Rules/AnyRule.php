@@ -24,13 +24,8 @@ final class AnyRule extends CompositeRule
      */
     public function __construct(array $properties = [])
     {
-        if (isset($properties["field"])) {
-            $this->field = $properties["field"];
-        }
-
-        if (isset($properties["error"])) {
-            $this->error = $properties["error"];
-        }
+        $this->field = $properties["field"] ?? null;
+        $this->error = $properties["error"] ?? null;
     }
 
     /**
@@ -94,17 +89,11 @@ final class AnyRule extends CompositeRule
 
         $output = [
             "rule" => self::RULE_NAME,
+            "field" => $this->field,
+            "error" => $this->error,
             "rules" => $rules,
         ];
 
-        if (isset($this->field)) {
-            $output["field"] = $this->field;
-        }
-
-        if (isset($this->error)) {
-            $output["error"] = $this->error;
-        }
-
-        return $output;
+        return array_filter($output, fn($value) => isset($value));
     }
 }
